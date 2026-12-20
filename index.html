@@ -600,6 +600,14 @@ requestAnimationFrame(loop);
   loadSounds();
   $('#cj').textContent='Sistema online, senhor. Toque no reator e fale, ou use o teclado. Experimente: “abrir WhatsApp”, “como está o tempo”, “nova tarefa …”, “me lembre de beber água em 10 minutos”.';
 })();
+async function falar(texto) {
+  try {
+    const r = await fetch("http://127.0.0.1:5005/falar?texto=" + encodeURIComponent(texto));
+    if (!r.ok) throw new Error("servidor de voz respondeu " + r.status);
+    const blob = await r.blob();
+    await new Audio(URL.createObjectURL(blob)).play();
+  } catch (e) { alert("Voz falhou: " + e.message); }
+        }
 </script>
 <script src="upgrade.js?v=2"></script>
 <script src="jarvis-core.js?v=2"></script>
